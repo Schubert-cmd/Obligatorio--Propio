@@ -34,7 +34,9 @@ namespace Obligatorio.Pages.PageEquipamiento
                 Controladora unaControladora = new Controladora();
                 unaControladora.ActualizarStockEquipamiento(equipamientoId, cantidad);
 
-                return Redirect("/PageEquipamiento/ActualizarStock");
+                Mensaje = "Stock actualizado correctamente";
+                ListaEquipamientos = unaControladora.ListarEquipamiento();
+                return Page();
             }
             catch (Exception Error)
             {

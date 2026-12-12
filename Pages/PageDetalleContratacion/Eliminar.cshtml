@@ -1,0 +1,15 @@
+@page "{id:int?}"
+@model Obligatorio.Pages.PageDetalleContratacion.EliminarModel
+@{ ViewData["Title"] = "Eliminar detalle"; }
+<h1>Eliminar detalle de contratación</h1>
+@if (Model.Detalle is null)
+{
+    @if (Model.Detalles.Count == 0) { <p>No hay detalles para eliminar.</p> }
+    else { <ul class="list-group">@foreach (var item in Model.Detalles) { <li class="list-group-item d-flex justify-content-between align-items-center"><span>#@item.IdDetalle — Contratación #@item.IdContratacion — Subtotal @item.Subtotal.ToString("N2")</span><a asp-page="./Eliminar" asp-route-id="@item.IdDetalle" class="btn btn-sm btn-danger">Eliminar</a></li> }</ul> }
+}
+else
+{
+    <h3>¿Confirma que desea eliminar este detalle?</h3>
+    <dl class="row"><dt class="col-sm-3">Id detalle</dt><dd class="col-sm-9">@Model.Detalle.IdDetalle</dd><dt class="col-sm-3">Contratación</dt><dd class="col-sm-9">#@Model.Detalle.IdContratacion</dd><dt class="col-sm-3">Cantidad</dt><dd class="col-sm-9">@Model.Detalle.Cantidad</dd><dt class="col-sm-3">Precio unitario</dt><dd class="col-sm-9">@Model.Detalle.PrecioUnitario.ToString("N2")</dd><dt class="col-sm-3">Subtotal</dt><dd class="col-sm-9">@Model.Detalle.Subtotal.ToString("N2")</dd></dl>
+    <form method="post"><input type="hidden" asp-for="IdDetalle" /><button type="submit" class="btn btn-danger">Confirmar eliminación</button><a asp-page="./Listar" class="btn btn-secondary">Cancelar</a></form>
+}

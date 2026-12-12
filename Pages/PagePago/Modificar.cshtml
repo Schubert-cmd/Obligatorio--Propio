@@ -1,0 +1,62 @@
+@page "{id:int?}"
+@model Obligatorio.Pages.PagePago.ModificarModel
+
+@{
+    ViewData["Title"] = "Modificar Pago";
+}
+
+<h1>Modificar Pago</h1>
+
+@if (Model.Pago is null)
+{
+    @if (Model.Pagos.Count == 0)
+    {
+        <p>No hay pagos ingresados para modificar.</p>
+    }
+    else
+    {
+        <p>Seleccione el pago que desea modificar:</p>
+        <ul class="list-group">
+            @foreach (var pago in Model.Pagos)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Pago #@pago.IdPago — Contratación #@pago.IdContratacion — @pago.Importe.ToString("N2")</span>
+                    <a asp-page="./Modificar" asp-route-id="@pago.IdPago" class="btn btn-primary btn-sm">Modificar</a>
+                </li>
+            }
+        </ul>
+    }
+}
+else
+{
+    <form method="post">
+        <input type="hidden" asp-for="Pago.IdPago" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Pago.IdContratacion" class="form-label">Contratación</label>
+            <select asp-for="Pago.IdContratacion" class="form-select">
+                @foreach (var contratacion in Model.Contrataciones)
+                {
+                    <option value="@contratacion.IdContratacion">#@contratacion.IdContratacion — @contratacion.FechaContratacion.ToShortDateString()</option>
+                }
+            </select>
+            <span asp-validation-for="Pago.IdContratacion" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Pago.Importe" class="form-label">Importe</label>
+            <input asp-for="Pago.Importe" type="text" inputmode="decimal" asp-format="{0:0.00}" class="form-control" />
+            <span asp-validation-for="Pago.Importe" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Pago.MedioPago" class="form-label">Medio de pago</label>
+            <input asp-for="Pago.MedioPago" class="form-control" />
+            <span asp-validation-for="Pago.MedioPago" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+    </form>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

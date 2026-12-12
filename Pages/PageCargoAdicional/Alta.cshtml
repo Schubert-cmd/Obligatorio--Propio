@@ -1,0 +1,47 @@
+@page
+@model Obligatorio.Pages.PageCargoAdicional.AltaModel
+
+@{
+    ViewData["Title"] = "Alta de Cargo Adicional";
+}
+
+<h1>Alta de Cargo Adicional</h1>
+
+@if (Model.Contrataciones.Count == 0)
+{
+    <p>Debe crear una contratación antes de registrar cargos.</p>
+    <a asp-page="/PageContratacion/Alta" class="btn btn-primary">Crear contratación</a>
+}
+else
+{
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="CargoAdicional.IdContratacion" class="form-label">Contratación</label>
+            <select asp-for="CargoAdicional.IdContratacion" class="form-select">
+                <option value="">Seleccione una contratación</option>
+                @foreach (var contratacion in Model.Contrataciones)
+                {
+                    <option value="@contratacion.IdContratacion">#@contratacion.IdContratacion — @contratacion.FechaContratacion.ToShortDateString()</option>
+                }
+            </select>
+            <span asp-validation-for="CargoAdicional.IdContratacion" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CargoAdicional.Motivo" class="form-label">Motivo</label>
+            <input asp-for="CargoAdicional.Motivo" class="form-control" />
+            <span asp-validation-for="CargoAdicional.Motivo" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CargoAdicional.Importe" class="form-label">Importe</label>
+            <input asp-for="CargoAdicional.Importe" type="text" inputmode="decimal" asp-format="{0:0.00}" class="form-control" />
+            <span asp-validation-for="CargoAdicional.Importe" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+    </form>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

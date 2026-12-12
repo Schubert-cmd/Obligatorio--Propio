@@ -1,0 +1,47 @@
+@page
+@model Obligatorio.Pages.PagePago.AltaModel
+
+@{
+    ViewData["Title"] = "Registrar Pago";
+}
+
+<h1>Registrar Pago</h1>
+
+@if (Model.Contrataciones.Count == 0)
+{
+    <p>Debe crear una contratación antes de registrar pagos.</p>
+    <a asp-page="/PageContratacion/Alta" class="btn btn-primary">Crear contratación</a>
+}
+else
+{
+    <form method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Pago.IdContratacion" class="form-label">Contratación</label>
+            <select asp-for="Pago.IdContratacion" class="form-select">
+                <option value="">Seleccione una contratación</option>
+                @foreach (var contratacion in Model.Contrataciones)
+                {
+                    <option value="@contratacion.IdContratacion">#@contratacion.IdContratacion — @contratacion.FechaContratacion.ToShortDateString()</option>
+                }
+            </select>
+            <span asp-validation-for="Pago.IdContratacion" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Pago.Importe" class="form-label">Importe</label>
+            <input asp-for="Pago.Importe" type="text" inputmode="decimal" asp-format="{0:0.00}" class="form-control" />
+            <span asp-validation-for="Pago.Importe" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Pago.MedioPago" class="form-label">Medio de pago</label>
+            <input asp-for="Pago.MedioPago" class="form-control" />
+            <span asp-validation-for="Pago.MedioPago" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-success">Registrar pago</button>
+        <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+    </form>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

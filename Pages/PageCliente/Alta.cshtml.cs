@@ -46,8 +46,10 @@ namespace Obligatorio.Pages.PageCliente
                 string Apellido = Request.Form["apellido"];
                 string Direccion = Request.Form["direccion"];
                 string Telefono = Request.Form["telefono"];
+                string Email = Request.Form["email"];
+                string Documento = Request.Form["documento"];
 
-                Cliente unCliente = new Cliente(Id, Nombre, Apellido, Direccion, Telefono);
+                Cliente unCliente = new Cliente(Id, Nombre, Apellido, Direccion, Telefono, Email, Documento);
 
                 Controladora unaControladora = new Controladora();
 

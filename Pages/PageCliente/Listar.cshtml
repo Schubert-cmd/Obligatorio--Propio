@@ -18,6 +18,8 @@
                 <th>Apellido</th>
                 <th>Dirección</th>
                 <th>Teléfono</th>
+                <th>Email</th>
+                <th>Documento</th>
                 <th>Acciones</th>
             </tr>
         </thead>
@@ -32,6 +34,8 @@
                         <td>@unCli.Apellido</td>
                         <td>@unCli.Direccion</td>
                         <td>@unCli.Telefono</td>
+                        <td>@unCli.Email</td>
+                        <td>@unCli.Documento</td>
                         <td>
                             <div>
                                 <a class="btn btn-primary" asp-page="./Modificar" asp-route-id="@unCli.Id">
@@ -48,7 +52,7 @@
             else
             {
                 <tr>
-                    <td colspan="6" class="text-center">
+                    <td colspan="8" class="text-center">
                         No hay Clientes ingresados
                     </td>
                 </tr>

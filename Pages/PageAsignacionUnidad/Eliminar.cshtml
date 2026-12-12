@@ -1,0 +1,26 @@
+@page "{id:int?}"
+@model Obligatorio.Pages.PageAsignacionUnidad.EliminarModel
+@{ ViewData["Title"] = "Eliminar asignación de unidad"; }
+<h1>Eliminar asignación de unidad</h1>
+@if (Model.AsignacionUnidad is null)
+{
+    @if (Model.AsignacionesUnidad.Count == 0) { <p>No hay asignaciones ingresadas para eliminar.</p> }
+    else
+    {
+        <ul class="list-group">@foreach (var item in Model.AsignacionesUnidad) { <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>#@item.IdAsignacion — @item.Unidad — @item.FechaAsignacion.ToString("d")</span>
+            <a asp-page="./Eliminar" asp-route-id="@item.IdAsignacion" class="btn btn-sm btn-danger">Eliminar</a>
+        </li> }</ul>
+    }
+}
+else
+{
+    <h3>¿Confirma que desea eliminar esta asignación?</h3>
+    <dl class="row">
+        <dt class="col-sm-3">Id de asignación</dt><dd class="col-sm-9">@Model.AsignacionUnidad.IdAsignacion</dd>
+        <dt class="col-sm-3">Fecha de asignación</dt><dd class="col-sm-9">@Model.AsignacionUnidad.FechaAsignacion.ToString("d")</dd>
+        <dt class="col-sm-3">Unidad</dt><dd class="col-sm-9">@Model.AsignacionUnidad.Unidad</dd>
+        <dt class="col-sm-3">Sustituir unidad</dt><dd class="col-sm-9">@(Model.AsignacionUnidad.SustituirUnidad ? "Sí" : "No")</dd>
+    </dl>
+    <form method="post"><input type="hidden" asp-for="IdAsignacion" /><button type="submit" class="btn btn-danger">Confirmar eliminación</button><a asp-page="./Listar" class="btn btn-secondary">Cancelar</a></form>
+}

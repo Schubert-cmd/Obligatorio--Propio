@@ -1,0 +1,34 @@
+@page "{id:int}"
+@model Obligatorio.Pages.PageContratacion.GenerarModel
+
+@{
+    ViewData["Title"] = "Generar Contratación";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Contratación #@Model.Contratacion.IdContratacion</h1>
+    <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir / Generar</button>
+</div>
+<dl class="row">
+    <dt class="col-sm-3">Fecha de contratación</dt>
+    <dd class="col-sm-9">@Model.Contratacion.FechaContratacion.ToShortDateString()</dd>
+    <dt class="col-sm-3">Fecha de inicio</dt>
+    <dd class="col-sm-9">@Model.Contratacion.FechaInicio.ToShortDateString()</dd>
+    <dt class="col-sm-3">Fecha de fin</dt>
+    <dd class="col-sm-9">@Model.Contratacion.FechaFin.ToShortDateString()</dd>
+    <dt class="col-sm-3">Importe total</dt>
+    <dd class="col-sm-9">@Model.Contratacion.ImporteTotal.ToString("N2")</dd>
+    <dt class="col-sm-3">Cargos adicionales</dt>
+    <dd class="col-sm-9">@Model.Contratacion.CargosAdicionales.Sum(cargo => cargo.Importe).ToString("N2")</dd>
+    <dt class="col-sm-3">Pagos registrados</dt>
+    <dd class="col-sm-9">@Model.Contratacion.Pagos.Sum(pago => pago.Importe).ToString("N2")</dd>
+    <dt class="col-sm-3">Saldo pendiente</dt>
+    <dd class="col-sm-9"><strong>@Model.Contratacion.SaldoPendiente.ToString("N2")</strong></dd>
+</dl>
+<a asp-page="./Listar" class="btn btn-secondary">Volver a contrataciones</a>
+
+<style>
+    @@media print {
+        header, footer, .btn { display: none !important; }
+    }
+</style>

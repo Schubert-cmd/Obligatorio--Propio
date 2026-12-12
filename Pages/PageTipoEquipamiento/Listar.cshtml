@@ -1,0 +1,41 @@
+@page
+@model Obligatorio.Pages.PageTipoEquipamiento.ListarModel
+
+@{
+    ViewData["Title"] = "Tipos de Equipamiento";
+}
+
+<h1>Tipos de Equipamiento</h1>
+
+<p>
+    <a class="btn btn-primary" asp-page="./Alta">Crear tipo de equipamiento</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Características</th>
+            <th>Precio de alquiler</th>
+            <th>Modalidad de control</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var tipo in Model.TiposEquipamiento)
+        {
+            <tr>
+                <td>@tipo.Nombre</td>
+                <td>@tipo.Descripcion</td>
+                <td>@tipo.Caracteristicas</td>
+                <td>@tipo.PrecioAlquiler</td>
+                <td>@tipo.ModalidadControl</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" asp-page="./Modificar" asp-route-id="@tipo.IdTipo">Modificar</a>
+                    <a class="btn btn-sm btn-danger" asp-page="./Eliminar" asp-route-id="@tipo.IdTipo">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

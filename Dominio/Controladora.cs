@@ -55,7 +55,7 @@ namespace Obligatorio.Dominio
         }
 
         public bool ModificarCliente(int pId, string pNombre, string pApellido,
-            string pDireccion, string pTelefono)
+            string pDireccion, string pTelefono, string pEmail, string pDocumento)
         {
             Cliente clienteAModificar = BuscarCliente(pId);
 
@@ -68,6 +68,8 @@ namespace Obligatorio.Dominio
             clienteAModificar.Apellido = pApellido;
             clienteAModificar.Direccion = pDireccion;
             clienteAModificar.Telefono = pTelefono;
+            clienteAModificar.Email = pEmail;
+            clienteAModificar.Documento = pDocumento;
             return true;
         }
 

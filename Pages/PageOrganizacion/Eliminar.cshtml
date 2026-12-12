@@ -1,0 +1,25 @@
+@page "{id:int?}"
+@model Obligatorio.Pages.PageOrganizacion.EliminarModel
+@{ ViewData["Title"] = "Eliminar organización"; }
+<h1>Eliminar organización</h1>
+@if (Model.Organizacion is null)
+{
+    @if (Model.Organizaciones.Count == 0) { <p>No hay organizaciones ingresadas para eliminar.</p> }
+    else
+    {
+        <ul class="list-group">@foreach (var item in Model.Organizaciones) { <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>#@item.IdOrganizacion — @item.NombreOrganizacion — @item.Identificacion</span>
+            <a asp-page="./Eliminar" asp-route-id="@item.IdOrganizacion" class="btn btn-sm btn-danger">Eliminar</a>
+        </li> }</ul>
+    }
+}
+else
+{
+    <h3>¿Confirma que desea eliminar esta organización?</h3>
+    <dl class="row">
+        <dt class="col-sm-3">Id de organización</dt><dd class="col-sm-9">@Model.Organizacion.IdOrganizacion</dd>
+        <dt class="col-sm-3">Nombre de organización</dt><dd class="col-sm-9">@Model.Organizacion.NombreOrganizacion</dd>
+        <dt class="col-sm-3">Identificación</dt><dd class="col-sm-9">@Model.Organizacion.Identificacion</dd>
+    </dl>
+    <form method="post"><input type="hidden" asp-for="IdOrganizacion" /><button type="submit" class="btn btn-danger">Confirmar eliminación</button><a asp-page="./Listar" class="btn btn-secondary">Cancelar</a></form>
+}

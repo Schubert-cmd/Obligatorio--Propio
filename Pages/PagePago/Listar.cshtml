@@ -1,0 +1,42 @@
+@page
+@model Obligatorio.Pages.PagePago.ListarModel
+
+@{
+    ViewData["Title"] = "Pagos";
+}
+
+<h1>Pagos</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id pago</th>
+            <th>Contratación</th>
+            <th>Importe</th>
+            <th>Medio de pago</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Pagos.Count == 0)
+        {
+            <tr><td colspan="5">No hay pagos ingresados.</td></tr>
+        }
+        else
+        {
+            @foreach (var pago in Model.Pagos)
+            {
+                <tr>
+                    <td>@pago.IdPago</td>
+                    <td>#@pago.IdContratacion</td>
+                    <td>@pago.Importe.ToString("N2")</td>
+                    <td>@pago.MedioPago</td>
+                    <td>
+                        <a asp-page="./Modificar" asp-route-id="@pago.IdPago" class="btn btn-sm btn-primary">Modificar</a>
+                        <a asp-page="./Eliminar" asp-route-id="@pago.IdPago" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+<a asp-page="./Alta" class="btn btn-success">Registrar Pago</a>

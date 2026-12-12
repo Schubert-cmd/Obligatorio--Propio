@@ -1,0 +1,52 @@
+@page "{id:int?}"
+@model Obligatorio.Pages.PageContratacion.EliminarModel
+
+@{
+    ViewData["Title"] = "Eliminar Contratación";
+}
+
+<h1>Eliminar Contratación</h1>
+
+@if (Model.Contratacion is null)
+{
+    @if (Model.Contrataciones.Count == 0)
+    {
+        <p>No hay contrataciones ingresadas para eliminar.</p>
+    }
+    else
+    {
+        <p>Seleccione la contratación que desea eliminar:</p>
+        <ul class="list-group">
+            @foreach (var contratacion in Model.Contrataciones)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Contratación #@contratacion.IdContratacion — @contratacion.FechaContratacion.ToShortDateString()</span>
+                    <a asp-page="./Eliminar" asp-route-id="@contratacion.IdContratacion" class="btn btn-danger btn-sm">Eliminar</a>
+                </li>
+            }
+        </ul>
+    }
+}
+else
+{
+    <h3>¿Confirma que desea eliminar esta contratación?</h3>
+    <p>Los pagos y cargos asociados también serán eliminados.</p>
+    <dl class="row">
+        <dt class="col-sm-3">Id</dt>
+        <dd class="col-sm-9">@Model.Contratacion.IdContratacion</dd>
+        <dt class="col-sm-3">Fecha de contratación</dt>
+        <dd class="col-sm-9">@Model.Contratacion.FechaContratacion.ToShortDateString()</dd>
+        <dt class="col-sm-3">Inicio / Fin</dt>
+        <dd class="col-sm-9">@Model.Contratacion.FechaInicio.ToShortDateString() — @Model.Contratacion.FechaFin.ToShortDateString()</dd>
+        <dt class="col-sm-3">Importe total</dt>
+        <dd class="col-sm-9">@Model.Contratacion.ImporteTotal.ToString("N2")</dd>
+        <dt class="col-sm-3">Saldo pendiente</dt>
+        <dd class="col-sm-9">@Model.Contratacion.SaldoPendiente.ToString("N2")</dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="IdContratacion" />
+        <button type="submit" class="btn btn-danger">Confirmar eliminación</button>
+        <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+    </form>
+}

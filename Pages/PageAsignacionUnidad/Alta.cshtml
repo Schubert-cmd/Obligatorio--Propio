@@ -1,0 +1,24 @@
+@page
+@model Obligatorio.Pages.PageAsignacionUnidad.AltaModel
+@{ ViewData["Title"] = "Alta de asignación de unidad"; }
+<h1>Alta de asignación de unidad</h1>
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="AsignacionUnidad.FechaAsignacion" class="form-label"></label>
+        <input asp-for="AsignacionUnidad.FechaAsignacion" type="date" class="form-control" />
+        <span asp-validation-for="AsignacionUnidad.FechaAsignacion" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AsignacionUnidad.Unidad" class="form-label"></label>
+        <input asp-for="AsignacionUnidad.Unidad" class="form-control" />
+        <span asp-validation-for="AsignacionUnidad.Unidad" class="text-danger"></span>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="AsignacionUnidad.SustituirUnidad" class="form-check-input" />
+        <label asp-for="AsignacionUnidad.SustituirUnidad" class="form-check-label"></label>
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

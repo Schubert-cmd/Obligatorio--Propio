@@ -1,0 +1,8 @@
+@page
+@model Obligatorio.Pages.PageDetalleContratacion.ListarModel
+@{ ViewData["Title"] = "Detalles de contratación"; }
+<h1>Detalles de contratación</h1>
+<table class="table"><thead><tr><th>Id detalle</th><th>Contratación</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th><th>Acciones</th></tr></thead><tbody>
+@if (Model.Detalles.Count == 0) { <tr><td colspan="6">No hay detalles ingresados.</td></tr> }
+else { @foreach (var item in Model.Detalles) { <tr><td>@item.IdDetalle</td><td>#@item.IdContratacion</td><td>@item.Cantidad</td><td>@item.PrecioUnitario.ToString("N2")</td><td>@item.Subtotal.ToString("N2")</td><td><a asp-page="./Modificar" asp-route-id="@item.IdDetalle" class="btn btn-sm btn-primary">Modificar</a> <a asp-page="./Eliminar" asp-route-id="@item.IdDetalle" class="btn btn-sm btn-danger">Eliminar</a></td></tr> } }
+</tbody></table><a asp-page="./Alta" class="btn btn-success">Alta de detalle</a>

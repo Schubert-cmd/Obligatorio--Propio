@@ -1,0 +1,48 @@
+@page "{id:int?}"
+@model Obligatorio.Pages.PageCargoAdicional.EliminarModel
+
+@{
+    ViewData["Title"] = "Eliminar Cargo Adicional";
+}
+
+<h1>Eliminar Cargo Adicional</h1>
+
+@if (Model.CargoAdicional is null)
+{
+    @if (Model.CargosAdicionales.Count == 0)
+    {
+        <p>No hay cargos adicionales para eliminar.</p>
+    }
+    else
+    {
+        <p>Seleccione el cargo que desea eliminar:</p>
+        <ul class="list-group">
+            @foreach (var cargo in Model.CargosAdicionales)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Cargo #@cargo.IdCargo — @cargo.Motivo — @cargo.Importe.ToString("N2")</span>
+                    <a asp-page="./Eliminar" asp-route-id="@cargo.IdCargo" class="btn btn-danger btn-sm">Eliminar</a>
+                </li>
+            }
+        </ul>
+    }
+}
+else
+{
+    <h3>¿Confirma que desea eliminar este cargo?</h3>
+    <dl class="row">
+        <dt class="col-sm-3">Id cargo</dt>
+        <dd class="col-sm-9">@Model.CargoAdicional.IdCargo</dd>
+        <dt class="col-sm-3">Contratación</dt>
+        <dd class="col-sm-9">#@Model.CargoAdicional.IdContratacion</dd>
+        <dt class="col-sm-3">Motivo</dt>
+        <dd class="col-sm-9">@Model.CargoAdicional.Motivo</dd>
+        <dt class="col-sm-3">Importe</dt>
+        <dd class="col-sm-9">@Model.CargoAdicional.Importe.ToString("N2")</dd>
+    </dl>
+    <form method="post">
+        <input type="hidden" asp-for="IdCargo" />
+        <button type="submit" class="btn btn-danger">Confirmar eliminación</button>
+        <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+    </form>
+}

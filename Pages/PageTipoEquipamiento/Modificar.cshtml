@@ -1,0 +1,44 @@
+@page "{id:int}"
+@model Obligatorio.Pages.PageTipoEquipamiento.ModificarModel
+
+@{
+    ViewData["Title"] = "Modificar Tipo de Equipamiento";
+}
+
+<h1>Modificar Tipo de Equipamiento</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="TipoEquipamiento.IdTipo" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="TipoEquipamiento.Nombre" class="form-label"></label>
+        <input asp-for="TipoEquipamiento.Nombre" class="form-control" />
+        <span asp-validation-for="TipoEquipamiento.Nombre" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TipoEquipamiento.Descripcion" class="form-label"></label>
+        <textarea asp-for="TipoEquipamiento.Descripcion" class="form-control"></textarea>
+        <span asp-validation-for="TipoEquipamiento.Descripcion" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TipoEquipamiento.Caracteristicas" class="form-label"></label>
+        <textarea asp-for="TipoEquipamiento.Caracteristicas" class="form-control"></textarea>
+        <span asp-validation-for="TipoEquipamiento.Caracteristicas" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TipoEquipamiento.PrecioAlquiler" class="form-label"></label>
+        <input asp-for="TipoEquipamiento.PrecioAlquiler" type="text" inputmode="decimal" asp-format="{0:0.##########}" class="form-control" />
+        <span asp-validation-for="TipoEquipamiento.PrecioAlquiler" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TipoEquipamiento.ModalidadControl" class="form-label"></label>
+        <input asp-for="TipoEquipamiento.ModalidadControl" class="form-control" />
+        <span asp-validation-for="TipoEquipamiento.ModalidadControl" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

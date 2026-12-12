@@ -1,0 +1,42 @@
+@page
+@model Obligatorio.Pages.PageCargoAdicional.ListarModel
+
+@{
+    ViewData["Title"] = "Cargos Adicionales";
+}
+
+<h1>Cargos Adicionales</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id cargo</th>
+            <th>Contratación</th>
+            <th>Motivo</th>
+            <th>Importe</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.CargosAdicionales.Count == 0)
+        {
+            <tr><td colspan="5">No hay cargos adicionales ingresados.</td></tr>
+        }
+        else
+        {
+            @foreach (var cargo in Model.CargosAdicionales)
+            {
+                <tr>
+                    <td>@cargo.IdCargo</td>
+                    <td>#@cargo.IdContratacion</td>
+                    <td>@cargo.Motivo</td>
+                    <td>@cargo.Importe.ToString("N2")</td>
+                    <td>
+                        <a asp-page="./Modificar" asp-route-id="@cargo.IdCargo" class="btn btn-sm btn-primary">Modificar</a>
+                        <a asp-page="./Eliminar" asp-route-id="@cargo.IdCargo" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+<a asp-page="./Alta" class="btn btn-success">Alta de Cargo</a>

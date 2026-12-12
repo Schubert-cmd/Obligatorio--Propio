@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="es-UY">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,11 +44,104 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-page="/PageEquipamento/ActualizarStock">Stock</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/PageTipoEquipamiento/Listar">Tipo de Equipamiento</a>
+                        </li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle text-dark" href="#" id="solicitudDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Solicitud</a>
                             <ul class="dropdown-menu" aria-labelledby="solicitudDropdown">
                                 <li><a class="dropdown-item" asp-area="" asp-page="/PageSolicitud/Listar">Listar Solicitudes</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-page="/PageSolicitud/Alta">Alta Solicitud</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="eventoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Evento</a>
+                            <ul class="dropdown-menu" aria-labelledby="eventoDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageEvento/Listar">Listar Eventos</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageEvento/Alta">Alta de Eventos</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageEvento/Modificar">Modificar Evento</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageEvento/Eliminar">Eliminar Evento</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="contratacionesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Contrataciones</a>
+                            <ul class="dropdown-menu" aria-labelledby="contratacionesDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageContratacion/Listar">Listar Contrataciones</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageContratacion/Alta">Alta de Contratación</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageContratacion/Modificar">Modificar Contratación</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageContratacion/Eliminar">Eliminar Contratación</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="pagosDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Pagos</a>
+                            <ul class="dropdown-menu" aria-labelledby="pagosDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PagePago/Listar">Listar Pagos</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PagePago/Alta">Registrar Pago</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PagePago/Modificar">Modificar Pago</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PagePago/Eliminar">Eliminar Pago</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="cargosDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Cargos adicionales</a>
+                            <ul class="dropdown-menu" aria-labelledby="cargosDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageCargoAdicional/Listar">Listar Cargos</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageCargoAdicional/Alta">Alta de Cargo</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageCargoAdicional/Modificar">Modificar Cargo</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageCargoAdicional/Eliminar">Eliminar Cargo</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="depositosDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Depósitos</a>
+                            <ul class="dropdown-menu" aria-labelledby="depositosDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageDeposito/Listar">Listar Depósitos</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageDeposito/Alta">Alta de Depósito</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageDeposito/Modificar">Modificar Depósito</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageDeposito/Eliminar">Eliminar Depósito</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="devolucionesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Devoluciones</a>
+                            <ul class="dropdown-menu" aria-labelledby="devolucionesDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageDevolucion/Listar">Listar Devoluciones</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageDevolucion/Alta">Registrar Devolución</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageDevolucion/Modificar">Modificar Devolución</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageDevolucion/Eliminar">Eliminar Devolución</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="detallesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Detalles</a>
+                            <ul class="dropdown-menu" aria-labelledby="detallesDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageDetalleContratacion/Listar">Listar Detalles</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageDetalleContratacion/Alta">Alta de Detalle</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageDetalleContratacion/Modificar">Modificar Detalle</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageDetalleContratacion/Eliminar">Eliminar Detalle</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="asignacionesUnidadDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Asignación de unidades</a>
+                            <ul class="dropdown-menu" aria-labelledby="asignacionesUnidadDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageAsignacionUnidad/Listar">Listar asignaciones</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageAsignacionUnidad/Alta">Alta de asignación</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageAsignacionUnidad/Modificar">Modificar asignación</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageAsignacionUnidad/Eliminar">Eliminar asignación</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="organizacionesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Organizaciones</a>
+                            <ul class="dropdown-menu" aria-labelledby="organizacionesDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageOrganizacion/Listar">Listar organizaciones</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageOrganizacion/Alta">Alta de organización</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageOrganizacion/Modificar">Modificar organización</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageOrganizacion/Eliminar">Eliminar organización</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="empresasDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Empresas</a>
+                            <ul class="dropdown-menu" aria-labelledby="empresasDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageEmpresa/Listar">Listar empresas</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageEmpresa/Alta">Alta de empresa</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageEmpresa/Modificar">Modificar empresa</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PageEmpresa/Eliminar">Eliminar empresa</a></li>
                             </ul>
                         </li>
                     </ul>

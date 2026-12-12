@@ -1,0 +1,16 @@
+@page
+@model Obligatorio.Pages.PageEmpresa.ListarModel
+@{ ViewData["Title"] = "Empresas"; }
+<h1>Empresas</h1>
+<table class="table">
+    <thead><tr><th>Id</th><th>Razón social</th><th>RUT</th><th>Acciones</th></tr></thead>
+    <tbody>
+    @if (Model.Empresas.Count == 0) { <tr><td colspan="4">No hay empresas ingresadas.</td></tr> }
+    else { @foreach (var item in Model.Empresas) { <tr>
+        <td>@item.IdEmpresa</td><td>@item.RazonSocial</td><td>@item.RUT</td>
+        <td><a asp-page="./Modificar" asp-route-id="@item.IdEmpresa" class="btn btn-sm btn-primary">Modificar</a>
+            <a asp-page="./Eliminar" asp-route-id="@item.IdEmpresa" class="btn btn-sm btn-danger">Eliminar</a></td>
+    </tr> } }
+    </tbody>
+</table>
+<a asp-page="./Alta" class="btn btn-success">Alta de empresa</a>

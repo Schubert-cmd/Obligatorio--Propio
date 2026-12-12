@@ -1,0 +1,18 @@
+@page "{id:int?}"
+@model Obligatorio.Pages.PageDetalleContratacion.ModificarModel
+@{ ViewData["Title"] = "Modificar detalle"; }
+<h1>Modificar detalle de contratación</h1>
+@if (Model.Detalle is null)
+{
+    @if (Model.Detalles.Count == 0) { <p>No hay detalles para modificar.</p> }
+    else { <ul class="list-group">@foreach (var item in Model.Detalles) { <li class="list-group-item d-flex justify-content-between align-items-center"><span>#@item.IdDetalle — Contratación #@item.IdContratacion — @item.Cantidad x @item.PrecioUnitario.ToString("N2")</span><a asp-page="./Modificar" asp-route-id="@item.IdDetalle" class="btn btn-sm btn-primary">Modificar</a></li> }</ul> }
+}
+else
+{
+    <form method="post"><input type="hidden" asp-for="Detalle.IdDetalle" /><div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Detalle.IdContratacion" class="form-label"></label><select asp-for="Detalle.IdContratacion" class="form-select">@foreach (var item in Model.Contrataciones) { <option value="@item.IdContratacion">#@item.IdContratacion — @item.FechaContratacion.ToShortDateString()</option> }</select><span asp-validation-for="Detalle.IdContratacion" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Detalle.Cantidad" class="form-label"></label><input asp-for="Detalle.Cantidad" class="form-control" /><span asp-validation-for="Detalle.Cantidad" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Detalle.PrecioUnitario" class="form-label"></label><input asp-for="Detalle.PrecioUnitario" type="text" inputmode="decimal" asp-format="{0:0.00}" class="form-control" /><span asp-validation-for="Detalle.PrecioUnitario" class="text-danger"></span></div>
+    <button type="submit" class="btn btn-primary">Guardar cambios</button><a asp-page="./Listar" class="btn btn-secondary">Cancelar</a></form>
+}
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

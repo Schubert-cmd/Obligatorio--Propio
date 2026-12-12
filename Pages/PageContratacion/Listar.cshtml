@@ -1,0 +1,50 @@
+@page
+@model Obligatorio.Pages.PageContratacion.ListarModel
+
+@{
+    ViewData["Title"] = "Contrataciones";
+}
+
+<h1>Contrataciones</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Fecha de contratación</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Importe total</th>
+            <th>Saldo pendiente</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Contrataciones.Count == 0)
+        {
+            <tr><td colspan="7">No hay contrataciones ingresadas.</td></tr>
+        }
+        else
+        {
+            @foreach (var contratacion in Model.Contrataciones)
+            {
+                <tr>
+                    <td>@contratacion.IdContratacion</td>
+                    <td>@contratacion.FechaContratacion.ToShortDateString()</td>
+                    <td>@contratacion.FechaInicio.ToShortDateString()</td>
+                    <td>@contratacion.FechaFin.ToShortDateString()</td>
+                    <td>@contratacion.ImporteTotal.ToString("N2")</td>
+                    <td>@contratacion.SaldoPendiente.ToString("N2")</td>
+                    <td>
+                        <a asp-page="./Modificar" asp-route-id="@contratacion.IdContratacion" class="btn btn-sm btn-primary">Modificar</a>
+                        <a asp-page="./Eliminar" asp-route-id="@contratacion.IdContratacion" class="btn btn-sm btn-danger">Eliminar</a>
+                        <a asp-page="./CalcularSaldo" asp-route-id="@contratacion.IdContratacion" class="btn btn-sm btn-outline-secondary">Calcular saldo</a>
+                        <a asp-page="./Generar" asp-route-id="@contratacion.IdContratacion" class="btn btn-sm btn-outline-success">Generar</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<a asp-page="./Alta" class="btn btn-success">Alta de Contratación</a>

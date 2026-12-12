@@ -1,0 +1,29 @@
+@page "{id:int}"
+@model Obligatorio.Pages.PageTipoEquipamiento.EliminarModel
+
+@{
+    ViewData["Title"] = "Eliminar Tipo de Equipamiento";
+}
+
+<h1>Eliminar Tipo de Equipamiento</h1>
+
+<h3>¿Confirma que desea eliminar este tipo de equipamiento?</h3>
+
+<dl class="row">
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.TipoEquipamiento?.Nombre</dd>
+    <dt class="col-sm-3">Descripción</dt>
+    <dd class="col-sm-9">@Model.TipoEquipamiento?.Descripcion</dd>
+    <dt class="col-sm-3">Características</dt>
+    <dd class="col-sm-9">@Model.TipoEquipamiento?.Caracteristicas</dd>
+    <dt class="col-sm-3">Precio de alquiler</dt>
+    <dd class="col-sm-9">@Model.TipoEquipamiento?.PrecioAlquiler</dd>
+    <dt class="col-sm-3">Modalidad de control</dt>
+    <dd class="col-sm-9">@Model.TipoEquipamiento?.ModalidadControl</dd>
+</dl>
+
+<form method="post">
+    <input type="hidden" asp-for="IdTipo" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+</form>

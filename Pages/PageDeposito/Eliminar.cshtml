@@ -1,0 +1,22 @@
+@page "{id:int?}"
+@model Obligatorio.Pages.PageDeposito.EliminarModel
+@{ ViewData["Title"] = "Eliminar depósito"; }
+<h1>Eliminar depósito</h1>
+@if (Model.Deposito is null)
+{
+    @if (Model.Depositos.Count == 0) { <p>No hay depósitos ingresados para eliminar.</p> }
+    else
+    {
+        <ul class="list-group">@foreach (var item in Model.Depositos) { <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>#@item.IdDeposito — @item.NombreEquipo — Stock: @item.Stock</span>
+            <a asp-page="./Eliminar" asp-route-id="@item.IdDeposito" class="btn btn-sm btn-danger">Eliminar</a>
+        </li> }</ul>
+    }
+}
+else
+{
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <h3>¿Confirma que desea eliminar este depósito?</h3>
+    <dl class="row"><dt class="col-sm-3">Id depósito</dt><dd class="col-sm-9">@Model.Deposito.IdDeposito</dd><dt class="col-sm-3">Equipo</dt><dd class="col-sm-9">@Model.Deposito.NombreEquipo</dd><dt class="col-sm-3">Stock</dt><dd class="col-sm-9">@Model.Deposito.Stock</dd></dl>
+    <form method="post"><input type="hidden" asp-for="IdDeposito" /><button type="submit" class="btn btn-danger">Confirmar eliminación</button><a asp-page="./Listar" class="btn btn-secondary">Cancelar</a></form>
+}

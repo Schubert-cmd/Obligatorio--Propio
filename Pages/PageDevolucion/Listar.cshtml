@@ -1,0 +1,8 @@
+@page
+@model Obligatorio.Pages.PageDevolucion.ListarModel
+@{ ViewData["Title"] = "Devoluciones"; }
+<h1>Devoluciones</h1>
+<table class="table"><thead><tr><th>Id devolución</th><th>Depósito / equipo</th><th>Fecha</th><th>Observaciones</th><th>Acciones</th></tr></thead><tbody>
+@if (Model.Devoluciones.Count == 0) { <tr><td colspan="5">No hay devoluciones registradas.</td></tr> }
+else { @foreach (var item in Model.Devoluciones) { <tr><td>@item.IdDevolucion</td><td>@item.Deposito.NombreEquipo</td><td>@item.FechaDevolucion.ToShortDateString()</td><td>@item.Observaciones</td><td><a asp-page="./Modificar" asp-route-id="@item.IdDevolucion" class="btn btn-sm btn-primary">Modificar</a> <a asp-page="./Eliminar" asp-route-id="@item.IdDevolucion" class="btn btn-sm btn-danger">Eliminar</a></td></tr> } }
+</tbody></table><a asp-page="./Alta" class="btn btn-success">Registrar devolución</a>

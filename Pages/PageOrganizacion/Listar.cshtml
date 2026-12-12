@@ -1,0 +1,16 @@
+@page
+@model Obligatorio.Pages.PageOrganizacion.ListarModel
+@{ ViewData["Title"] = "Organizaciones"; }
+<h1>Organizaciones</h1>
+<table class="table">
+    <thead><tr><th>Id</th><th>Nombre de organización</th><th>Identificación</th><th>Acciones</th></tr></thead>
+    <tbody>
+    @if (Model.Organizaciones.Count == 0) { <tr><td colspan="4">No hay organizaciones ingresadas.</td></tr> }
+    else { @foreach (var item in Model.Organizaciones) { <tr>
+        <td>@item.IdOrganizacion</td><td>@item.NombreOrganizacion</td><td>@item.Identificacion</td>
+        <td><a asp-page="./Modificar" asp-route-id="@item.IdOrganizacion" class="btn btn-sm btn-primary">Modificar</a>
+            <a asp-page="./Eliminar" asp-route-id="@item.IdOrganizacion" class="btn btn-sm btn-danger">Eliminar</a></td>
+    </tr> } }
+    </tbody>
+</table>
+<a asp-page="./Alta" class="btn btn-success">Alta de organización</a>

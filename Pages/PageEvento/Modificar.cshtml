@@ -1,0 +1,68 @@
+@page "{id:int?}"
+@model Obligatorio.Pages.PageEvento.ModificarModel
+
+@{
+    ViewData["Title"] = "Modificar Evento";
+}
+
+<h1>Modificar Evento</h1>
+
+@if (Model.Evento is null)
+{
+    @if (Model.Eventos.Count == 0)
+    {
+        <p>No hay eventos ingresados para modificar.</p>
+    }
+    else
+    {
+        <p>Seleccione el evento que desea modificar:</p>
+        <ul class="list-group">
+            @foreach (var evento in Model.Eventos)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>@evento.Nombre — @evento.FechaInicio</span>
+                    <a asp-page="./Modificar" asp-route-id="@evento.IdEvento" class="btn btn-primary btn-sm">Modificar</a>
+                </li>
+            }
+        </ul>
+    }
+}
+else
+{
+    <form method="post">
+        <input type="hidden" asp-for="Evento.IdEvento" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Evento.Nombre" class="form-label"></label>
+            <input asp-for="Evento.Nombre" class="form-control" />
+            <span asp-validation-for="Evento.Nombre" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Evento.Ubicacion" class="form-label"></label>
+            <input asp-for="Evento.Ubicacion" class="form-control" />
+            <span asp-validation-for="Evento.Ubicacion" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Evento.FechaInicio" class="form-label">Fecha de inicio</label>
+            <input asp-for="Evento.FechaInicio" type="datetime-local" class="form-control" />
+            <span asp-validation-for="Evento.FechaInicio" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Evento.FechaFin" class="form-label">Fecha de fin</label>
+            <input asp-for="Evento.FechaFin" type="datetime-local" class="form-control" />
+            <span asp-validation-for="Evento.FechaFin" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Evento.CantidadAsistentes" class="form-label"></label>
+            <input asp-for="Evento.CantidadAsistentes" type="number" min="1" class="form-control" />
+            <span asp-validation-for="Evento.CantidadAsistentes" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+    </form>
+
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

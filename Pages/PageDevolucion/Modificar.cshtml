@@ -1,0 +1,18 @@
+@page "{id:int?}"
+@model Obligatorio.Pages.PageDevolucion.ModificarModel
+@{ ViewData["Title"] = "Modificar devolución"; }
+<h1>Modificar devolución</h1>
+@if (Model.Devolucion is null)
+{
+    @if (Model.Devoluciones.Count == 0) { <p>No hay devoluciones para modificar.</p> }
+    else { <ul class="list-group">@foreach (var item in Model.Devoluciones) { <li class="list-group-item d-flex justify-content-between align-items-center"><span>#@item.IdDevolucion — @item.Deposito.NombreEquipo — @item.FechaDevolucion.ToShortDateString()</span><a asp-page="./Modificar" asp-route-id="@item.IdDevolucion" class="btn btn-sm btn-primary">Modificar</a></li> }</ul> }
+}
+else
+{
+    <form method="post"><input type="hidden" asp-for="Devolucion.IdDevolucion" /><div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Devolucion.IdDeposito" class="form-label"></label><select asp-for="Devolucion.IdDeposito" class="form-select">@foreach (var item in Model.Depositos) { <option value="@item.IdDeposito">@item.NombreEquipo</option> }</select><span asp-validation-for="Devolucion.IdDeposito" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Devolucion.FechaDevolucion" class="form-label"></label><input asp-for="Devolucion.FechaDevolucion" type="date" class="form-control" /><span asp-validation-for="Devolucion.FechaDevolucion" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Devolucion.Observaciones" class="form-label"></label><textarea asp-for="Devolucion.Observaciones" class="form-control"></textarea></div>
+    <button type="submit" class="btn btn-primary">Guardar cambios</button><a asp-page="./Listar" class="btn btn-secondary">Cancelar</a></form>
+}
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

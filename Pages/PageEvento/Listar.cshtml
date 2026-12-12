@@ -1,0 +1,48 @@
+@page
+@model Obligatorio.Pages.PageEvento.ListarModel
+
+@{
+    ViewData["Title"] = "Eventos";
+}
+
+<h1>Eventos</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Ubicación</th>
+            <th>Fecha de inicio</th>
+            <th>Fecha de fin</th>
+            <th>Cantidad de asistentes</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Eventos.Count == 0)
+        {
+            <tr>
+                <td colspan="6">No hay eventos ingresados.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var evento in Model.Eventos)
+            {
+                <tr>
+                    <td>@evento.Nombre</td>
+                    <td>@evento.Ubicacion</td>
+                    <td>@evento.FechaInicio</td>
+                    <td>@evento.FechaFin</td>
+                    <td>@evento.CantidadAsistentes</td>
+                    <td>
+                        <a asp-page="./Modificar" asp-route-id="@evento.IdEvento" class="btn btn-sm btn-primary">Modificar</a>
+                        <a asp-page="./Eliminar" asp-route-id="@evento.IdEvento" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<a asp-page="./Alta" class="btn btn-success">Alta de Evento</a>

@@ -1,0 +1,27 @@
+@page "{id:int?}"
+@model Obligatorio.Pages.PageEmpresa.ModificarModel
+@{ ViewData["Title"] = "Modificar empresa"; }
+<h1>Modificar empresa</h1>
+@if (Model.Empresa is null)
+{
+    @if (Model.Empresas.Count == 0) { <p>No hay empresas ingresadas para modificar.</p> }
+    else
+    {
+        <ul class="list-group">@foreach (var item in Model.Empresas) { <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>#@item.IdEmpresa — @item.RazonSocial — RUT: @item.RUT</span>
+            <a asp-page="./Modificar" asp-route-id="@item.IdEmpresa" class="btn btn-sm btn-primary">Modificar</a>
+        </li> }</ul>
+    }
+}
+else
+{
+    <form method="post">
+        <input type="hidden" asp-for="Empresa.IdEmpresa" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3"><label asp-for="Empresa.RazonSocial" class="form-label"></label><input asp-for="Empresa.RazonSocial" class="form-control" /><span asp-validation-for="Empresa.RazonSocial" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="Empresa.RUT" class="form-label"></label><input asp-for="Empresa.RUT" class="form-control" /><span asp-validation-for="Empresa.RUT" class="text-danger"></span></div>
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+    </form>
+}
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

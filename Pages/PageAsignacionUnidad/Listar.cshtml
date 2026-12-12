@@ -1,0 +1,16 @@
+@page
+@model Obligatorio.Pages.PageAsignacionUnidad.ListarModel
+@{ ViewData["Title"] = "Asignaciones de unidades"; }
+<h1>Asignaciones de unidades</h1>
+<table class="table">
+    <thead><tr><th>Id</th><th>Fecha de asignación</th><th>Unidad</th><th>Sustituir unidad</th><th>Acciones</th></tr></thead>
+    <tbody>
+    @if (Model.AsignacionesUnidad.Count == 0) { <tr><td colspan="5">No hay asignaciones ingresadas.</td></tr> }
+    else { @foreach (var item in Model.AsignacionesUnidad) { <tr>
+        <td>@item.IdAsignacion</td><td>@item.FechaAsignacion.ToString("d")</td><td>@item.Unidad</td><td>@(item.SustituirUnidad ? "Sí" : "No")</td>
+        <td><a asp-page="./Modificar" asp-route-id="@item.IdAsignacion" class="btn btn-sm btn-primary">Modificar</a>
+            <a asp-page="./Eliminar" asp-route-id="@item.IdAsignacion" class="btn btn-sm btn-danger">Eliminar</a></td>
+    </tr> } }
+    </tbody>
+</table>
+<a asp-page="./Alta" class="btn btn-success">Alta de asignación</a>

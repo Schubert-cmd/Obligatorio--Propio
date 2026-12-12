@@ -1,0 +1,48 @@
+@page "{id:int?}"
+@model Obligatorio.Pages.PagePago.EliminarModel
+
+@{
+    ViewData["Title"] = "Eliminar Pago";
+}
+
+<h1>Eliminar Pago</h1>
+
+@if (Model.Pago is null)
+{
+    @if (Model.Pagos.Count == 0)
+    {
+        <p>No hay pagos ingresados para eliminar.</p>
+    }
+    else
+    {
+        <p>Seleccione el pago que desea eliminar:</p>
+        <ul class="list-group">
+            @foreach (var pago in Model.Pagos)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Pago #@pago.IdPago — Contratación #@pago.IdContratacion — @pago.Importe.ToString("N2")</span>
+                    <a asp-page="./Eliminar" asp-route-id="@pago.IdPago" class="btn btn-danger btn-sm">Eliminar</a>
+                </li>
+            }
+        </ul>
+    }
+}
+else
+{
+    <h3>¿Confirma que desea eliminar este pago?</h3>
+    <dl class="row">
+        <dt class="col-sm-3">Id pago</dt>
+        <dd class="col-sm-9">@Model.Pago.IdPago</dd>
+        <dt class="col-sm-3">Contratación</dt>
+        <dd class="col-sm-9">#@Model.Pago.IdContratacion</dd>
+        <dt class="col-sm-3">Importe</dt>
+        <dd class="col-sm-9">@Model.Pago.Importe.ToString("N2")</dd>
+        <dt class="col-sm-3">Medio de pago</dt>
+        <dd class="col-sm-9">@Model.Pago.MedioPago</dd>
+    </dl>
+    <form method="post">
+        <input type="hidden" asp-for="IdPago" />
+        <button type="submit" class="btn btn-danger">Confirmar eliminación</button>
+        <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+    </form>
+}

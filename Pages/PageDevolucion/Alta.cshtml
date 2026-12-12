@@ -1,0 +1,32 @@
+@page
+@model Obligatorio.Pages.PageDevolucion.AltaModel
+@{ ViewData["Title"] = "Registrar devolución"; }
+<h1>Registrar devolución</h1>
+@if (Model.Depositos.Count == 0)
+{
+    <p>Debe crear un depósito antes de registrar una devolución.</p>
+    <a asp-page="/PageDeposito/Alta" class="btn btn-primary">Crear depósito</a>
+}
+else
+{
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="DepositoId" class="form-label"></label>
+            <select asp-for="DepositoId" asp-items="Model.Depositos" class="form-control"><option value="">Seleccione un depósito</option></select>
+            <span asp-validation-for="DepositoId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Devolucion.FechaDevolucion" class="form-label"></label>
+            <input asp-for="Devolucion.FechaDevolucion" class="form-control" type="date" />
+            <span asp-validation-for="Devolucion.FechaDevolucion" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Devolucion.Observaciones" class="form-label"></label>
+            <input asp-for="Devolucion.Observaciones" class="form-control" />
+            <span asp-validation-for="Devolucion.Observaciones" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-success">Registrar</button><a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+    </form>
+}
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

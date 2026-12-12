@@ -1,0 +1,51 @@
+@page "{id:int?}"
+@model Obligatorio.Pages.PageEvento.EliminarModel
+
+@{
+    ViewData["Title"] = "Eliminar Evento";
+}
+
+<h1>Eliminar Evento</h1>
+
+@if (Model.Evento is null)
+{
+    @if (Model.Eventos.Count == 0)
+    {
+        <p>No hay eventos ingresados para eliminar.</p>
+    }
+    else
+    {
+        <p>Seleccione el evento que desea eliminar:</p>
+        <ul class="list-group">
+            @foreach (var evento in Model.Eventos)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>@evento.Nombre — @evento.FechaInicio</span>
+                    <a asp-page="./Eliminar" asp-route-id="@evento.IdEvento" class="btn btn-danger btn-sm">Eliminar</a>
+                </li>
+            }
+        </ul>
+    }
+}
+else
+{
+    <h3>¿Confirma que desea eliminar este evento?</h3>
+    <dl class="row">
+        <dt class="col-sm-3">Nombre</dt>
+        <dd class="col-sm-9">@Model.Evento.Nombre</dd>
+        <dt class="col-sm-3">Ubicación</dt>
+        <dd class="col-sm-9">@Model.Evento.Ubicacion</dd>
+        <dt class="col-sm-3">Fecha de inicio</dt>
+        <dd class="col-sm-9">@Model.Evento.FechaInicio</dd>
+        <dt class="col-sm-3">Fecha de fin</dt>
+        <dd class="col-sm-9">@Model.Evento.FechaFin</dd>
+        <dt class="col-sm-3">Cantidad de asistentes</dt>
+        <dd class="col-sm-9">@Model.Evento.CantidadAsistentes</dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="IdEvento" />
+        <button type="submit" class="btn btn-danger">Confirmar eliminación</button>
+        <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+    </form>
+}

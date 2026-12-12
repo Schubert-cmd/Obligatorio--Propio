@@ -33,6 +33,8 @@ namespace Obligatorio.Pages.PageCliente
                 string Apellido = Request.Form["apellido"].ToString();
                 string Direccion = Request.Form["direccion"].ToString();
                 string Telefono = Request.Form["telefono"].ToString();
+                string Email = Request.Form["email"].ToString();
+                string Documento = Request.Form["documento"].ToString();
 
                 if (idFormulario == "")
                 {
@@ -61,7 +63,7 @@ namespace Obligatorio.Pages.PageCliente
 
                 Controladora unaControladora = new Controladora();
 
-                if (!unaControladora.ModificarCliente(Id, Nombre, Apellido, Direccion, Telefono))
+                if (!unaControladora.ModificarCliente(Id, Nombre, Apellido, Direccion, Telefono, Email, Documento))
                 {
                     throw new Exception("No se encontró el Cliente indicado.");
                 }

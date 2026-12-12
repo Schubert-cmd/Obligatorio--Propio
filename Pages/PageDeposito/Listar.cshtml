@@ -1,0 +1,16 @@
+@page
+@model Obligatorio.Pages.PageDeposito.ListarModel
+@{ ViewData["Title"] = "Depósitos"; }
+<h1>Depósitos</h1>
+<table class="table">
+    <thead><tr><th>Id depósito</th><th>Nombre del equipo</th><th>Stock</th><th>Acciones</th></tr></thead>
+    <tbody>
+    @if (Model.Depositos.Count == 0) { <tr><td colspan="4">No hay depósitos ingresados.</td></tr> }
+    else { @foreach (var item in Model.Depositos) { <tr>
+        <td>@item.IdDeposito</td><td>@item.NombreEquipo</td><td>@item.Stock</td>
+        <td><a asp-page="./Modificar" asp-route-id="@item.IdDeposito" class="btn btn-sm btn-primary">Modificar</a>
+            <a asp-page="./Eliminar" asp-route-id="@item.IdDeposito" class="btn btn-sm btn-danger">Eliminar</a></td>
+    </tr> } }
+    </tbody>
+</table>
+<a asp-page="./Alta" class="btn btn-success">Alta de depósito</a>

@@ -1,0 +1,38 @@
+@page
+@model Obligatorio.Pages.PageContratacion.AltaModel
+
+@{
+    ViewData["Title"] = "Alta de Contratación";
+}
+
+<h1>Alta de Contratación</h1>
+
+<form method="post">
+    <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+    <div class="mb-3">
+        <label asp-for="Contratacion.FechaContratacion" class="form-label">Fecha de contratación</label>
+        <input asp-for="Contratacion.FechaContratacion" value="@(Model.Contratacion.FechaContratacion == default ? "" : Model.Contratacion.FechaContratacion.ToString("yyyy-MM-dd"))" type="date" class="form-control" />
+        <span asp-validation-for="Contratacion.FechaContratacion" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Contratacion.FechaInicio" class="form-label">Fecha de inicio</label>
+        <input asp-for="Contratacion.FechaInicio" value="@(Model.Contratacion.FechaInicio == default ? "" : Model.Contratacion.FechaInicio.ToString("yyyy-MM-dd"))" type="date" class="form-control" />
+        <span asp-validation-for="Contratacion.FechaInicio" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Contratacion.FechaFin" class="form-label">Fecha de fin</label>
+        <input asp-for="Contratacion.FechaFin" value="@(Model.Contratacion.FechaFin == default ? "" : Model.Contratacion.FechaFin.ToString("yyyy-MM-dd"))" type="date" class="form-control" />
+        <span asp-validation-for="Contratacion.FechaFin" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Contratacion.ImporteTotal" class="form-label">Importe total</label>
+        <input asp-for="Contratacion.ImporteTotal" value="@(Model.Contratacion.ImporteTotal == 0 ? "" : Model.Contratacion.ImporteTotal.ToString("0.00", System.Globalization.CultureInfo.CurrentCulture))" type="text" inputmode="decimal" class="form-control" />
+        <span asp-validation-for="Contratacion.ImporteTotal" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

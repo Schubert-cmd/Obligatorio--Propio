@@ -1,0 +1,19 @@
+@page "{id:int}"
+@model Obligatorio.Pages.PageContratacion.CalcularSaldoModel
+
+@{
+    ViewData["Title"] = "Saldo de Contratación";
+}
+
+<h1>Saldo de Contratación #@Model.Contratacion.IdContratacion</h1>
+<dl class="row">
+    <dt class="col-sm-3">Importe total</dt>
+    <dd class="col-sm-9">@Model.Contratacion.ImporteTotal.ToString("N2")</dd>
+    <dt class="col-sm-3">Cargos adicionales</dt>
+    <dd class="col-sm-9">@Model.Contratacion.CargosAdicionales.Sum(cargo => cargo.Importe).ToString("N2")</dd>
+    <dt class="col-sm-3">Pagos registrados</dt>
+    <dd class="col-sm-9">@Model.Contratacion.Pagos.Sum(pago => pago.Importe).ToString("N2")</dd>
+    <dt class="col-sm-3">Saldo pendiente</dt>
+    <dd class="col-sm-9"><strong>@Model.Contratacion.SaldoPendiente.ToString("N2")</strong></dd>
+</dl>
+<a asp-page="./Listar" class="btn btn-secondary">Volver a contrataciones</a>

@@ -1,0 +1,43 @@
+@page
+@model Obligatorio.Pages.PageEvento.AltaModel
+
+@{
+    ViewData["Title"] = "Alta de Evento";
+}
+
+<h1>Alta de Evento</h1>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Evento.Nombre" class="form-label"></label>
+        <input asp-for="Evento.Nombre" class="form-control" />
+        <span asp-validation-for="Evento.Nombre" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Evento.Ubicacion" class="form-label"></label>
+        <input asp-for="Evento.Ubicacion" class="form-control" />
+        <span asp-validation-for="Evento.Ubicacion" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Evento.FechaInicio" class="form-label">Fecha de inicio</label>
+        <input asp-for="Evento.FechaInicio" type="datetime-local" class="form-control" />
+        <span asp-validation-for="Evento.FechaInicio" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Evento.FechaFin" class="form-label">Fecha de fin</label>
+        <input asp-for="Evento.FechaFin" type="datetime-local" class="form-control" />
+        <span asp-validation-for="Evento.FechaFin" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Evento.CantidadAsistentes" class="form-label"></label>
+        <input asp-for="Evento.CantidadAsistentes" type="number" min="1" class="form-control" />
+        <span asp-validation-for="Evento.CantidadAsistentes" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-page="./Listar" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
