@@ -1,4 +1,6 @@
+using System.Collections;
 using Microsoft.EntityFrameworkCore;
+using Obligatorio.Dominio;
 using Obligatorio.Models;
 
 namespace Obligatorio.Data
@@ -21,6 +23,9 @@ namespace Obligatorio.Data
         public DbSet<AsignacionUnidad> AsignacionesUnidad => Set<AsignacionUnidad>();
         public DbSet<Organizacion> Organizaciones => Set<Organizacion>();
         public DbSet<Empresa> Empresas => Set<Empresa>();
+        public DbSet<Cliente> Clientes => Set<Cliente>();
+        public DbSet<Solicitud> Solicitudes => Set<Solicitud>();
+        public DbSet<StockEquipamiento> Stocks => Set<StockEquipamiento>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
