@@ -18,6 +18,9 @@
         public string Email { get { return aEmail; } set { aEmail = value; } }
         public string Documento { get { return aDocumento; } set { aDocumento = value; } }
 
+
+
+        public Cliente() { } 
         public Cliente(int pId, string pNombre, string pApellido, string pDireccion, string pTelefono, string pEmail, string pDocumento)
         {
             aId = pId;

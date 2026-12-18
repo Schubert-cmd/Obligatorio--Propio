@@ -18,6 +18,7 @@ namespace Obligatorio.Dominio
         public string FechaFin { get { return aFechaFin; } set { aFechaFin = value; } }
         public string Estado { get { return aEstado; } set { aEstado = value; } }
 
+        public Solicitud() { }
         public Solicitud(int pId, Cliente pCliente, Equipamiento pEquipamiento, string pFechaSolicitud, string pFechaInicio, string pFechaFin, string pEstado)
         {
             aId = pId;
